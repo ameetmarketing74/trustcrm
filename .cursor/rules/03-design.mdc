@@ -1,0 +1,19 @@
+---
+description: Design rules for every admin page, template and stylesheet.
+globs: admin/**, backend/app/templates/**, **/*.html, **/*.css
+alwaysApply: false
+---
+
+# Design rules (full version: docs/design.md)
+
+- Light mode. Colours only from `admin/static/css/tokens.css`: navy `#1F2A44` main, terracotta `#C4622D` the one accent (`#A9501F` for small text and button fills with white text), ground `#F7F5F1`, surface `#FFFFFF`, line `#E4DFD6`, ink `#1B1F2A`, muted `#5E6472`, forest `#2F6B4F` for won/growth only.
+- Never: gradients, glassmorphism, blurred blobs, gradient mesh, floating card stacks, purple, indigo, cyan, emoji icons, stock illustration packs, looping or parallax animation.
+- Font: Inter only (Google Fonts). Never Roboto or a bare system font stack.
+- Flat cards with a 1 px border, radius 12 px. Strong headings. 8 pt spacing grid. Generous padding.
+- Buttons: solid navy primary, navy outline secondary, at most one terracotta key action per screen. No ghost-only primary button.
+- Icons: outlined only (Lucide style). Never mix outlined and filled.
+- Tags: source = outlined pill, site or app = filled light-navy pill, stage = solid navy pill. Every lead row and card shows a source tag and a site or app tag.
+- Numbers right-aligned with tabular figures. Money shows its own currency, with INR next to it where totals are involved.
+- Accessible: real buttons, links, inputs with labels; visible focus ring; text contrast at least 4.5:1; colour never the only signal.
+- Motion: 150 to 200 ms fades only, none under `prefers-reduced-motion`.
+- Sample data from the design canvas is never seed data.

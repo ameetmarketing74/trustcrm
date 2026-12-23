@@ -1,0 +1,28 @@
+---
+description: one-crm project basics. Always read first.
+alwaysApply: true
+---
+
+# One CRM: how to work in this repo
+
+You are building Amit's private CRM. Amit does not hand-code: he guides you and reviews what you make. So:
+
+- Read `docs/architecture.md` before any change, and `docs/design.md` before any UI change.
+- Work one chunk at a time, in the order in `docs/architecture.md` section 10. Do not start the next chunk's features.
+- Keep each change small and explain it in plain words at the end: what you changed, how to run it, how to check it against the chunk's "Done when" line.
+- When something in `docs/open-questions.md` is unanswered, do not guess. Leave `TODO(open-question #n)` and say so.
+- Before adding a new library, say which one and why, and add it to `backend/pyproject.toml`. Prefer the standard library and the stack below.
+- Write tests for every endpoint and every service function (pytest). Run them before you say a chunk is done.
+
+## Stack (fixed)
+
+- Database: Neon Postgres. Connection string from `DATABASE_URL` only. Never Supabase, SQLite in production or another database.
+- Backend: FastAPI on Python 3.12, SQLModel + Alembic migrations, Pydantic v2 settings.
+- Admin pages: Jinja2 templates + HTMX, served by the same FastAPI app. No React, no Next.js, no separate frontend build.
+- AI: Gemini API (`google-genai` package), key from `GEMINI_API_KEY`.
+- Sites tag: plain JavaScript in `tracking-tag/`, no dependencies, under 5 KB.
+- Flutter apps: Dart package in `flutter-sdk/`.
+
+## The clean-data rule
+
+Every table that holds a lead, message, event or number has `source_platform` (fixed enum, see architecture section 1) and `property_id`. Never let either be free text. Every admin page has the same three filters: source, site or app, dates.

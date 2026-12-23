@@ -1,0 +1,19 @@
+---
+description: Backend rules for the FastAPI app, models, migrations and jobs.
+globs: backend/**
+alwaysApply: false
+---
+
+# Backend rules
+
+- Layout: `backend/app/{main.py, config.py, db.py, models/, routers/, services/, jobs/}`, `backend/migrations/` (Alembic), `backend/tests/`.
+- Every schema change is an Alembic migration. Never change tables by hand.
+- Money: `numeric(12,2)` amount plus ISO currency code. Never floats. Convert to INR only for display and totals, with `fx_rates` of that date.
+- Phones in E.164. Emails lower-cased. Contacts unique on phone and on email; merge, don't duplicate.
+- Times stored in UTC (`timestamptz`), shown in Asia/Kolkata.
+- Webhooks (`/webhooks/whatsapp`): check `X-Hub-Signature-256` with `META_APP_SECRET` on every POST, reply 200 fast, do the work in a background task, and make it idempotent on Meta's message id.
+- Public endpoints (`/api/v1/leads`, `/api/v1/events`, `/t.js`): site key check, allowed origins (CORS per key), rate limit, honeypot field, body size limit.
+- Admin routes: login required, CSRF token on every form, session cookie HttpOnly + Secure + SameSite=Lax.
+- Secrets only from environment (`backend/app/config.py`). Tokens for ad and Google accounts are encrypted with `ENCRYPTION_KEY` before they are stored.
+- Every send, stage change and setting change writes a row to `audit_log`.
+- Keep the app host-neutral: a `Dockerfile` and env settings, nothing tied to one host.

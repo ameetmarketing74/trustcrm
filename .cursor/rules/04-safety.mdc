@@ -1,0 +1,14 @@
+---
+description: Safety rules for sends, ads, analytics and secrets. Always apply.
+alwaysApply: true
+---
+
+# Safety rules
+
+- Ads and analytics access is **read-only**. Never write code that creates, edits, pauses or spends on Meta or Google ad accounts, or changes anything in GA4, Search Console, Play Console, AdMob or AdSense.
+- Replies only ever go to people who enquired (an inbound lead or chat). Never build bulk or cold sending.
+- Auto-replies: the instant thank-you can send by itself; every tailored reply waits in an approval queue for Amit. Per-offer `auto_send` defaults to off and only Amit turns it on in Settings.
+- WhatsApp: free-form replies only inside the 24-hour window after the customer's last message; after that, only Meta-approved templates. Show the time left in the UI.
+- Never put secrets, tokens, real phone numbers of leads or real customer data in code, tests, fixtures or commits. Use `.env` (git-ignored) and fake test data.
+- Do not create databases, cloud projects, repos, deployments, webhooks or accounts yourself. Write the code and tell Amit the exact step to take.
+- Ask before running any command that deletes data or changes a remote database (including `alembic downgrade` against Neon main).

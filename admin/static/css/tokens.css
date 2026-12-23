@@ -1,0 +1,38 @@
+/* One CRM design tokens. Source: docs/design.md. Light mode only. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Colour roles: one main, one accent, warm neutrals */
+  --navy: #1F2A44;            /* main: nav, headings, primary buttons, stage tags */
+  --navy-tint: #E8EBF1;       /* site or app tag fill, own chat bubbles */
+  --terracotta: #C4622D;      /* accent: fills, borders, 18px+ bold text */
+  --terracotta-text: #A9501F; /* accent for small text and white-text button fills */
+  --ground: #F7F5F1;          /* page background */
+  --surface: #FFFFFF;         /* cards and tables */
+  --surface-muted: #FBFAF7;   /* table header rows */
+  --line: #E4DFD6;            /* borders and dividers */
+  --ink: #1B1F2A;             /* body text */
+  --muted: #5E6472;           /* labels, second lines */
+  --forest: #2F6B4F;          /* won and growth only */
+
+  /* Type */
+  --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --size-title: 32px;
+  --size-heading: 20px;
+  --size-body: 15px;
+  --size-label: 13px;
+  --size-stat: 28px;
+
+  /* 8pt spacing */
+  --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-5: 40px; --s-6: 48px; --s-8: 64px;
+
+  /* Shape */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-pill: 999px;
+  --control-height: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
