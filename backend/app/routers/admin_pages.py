@@ -18,7 +18,7 @@ from app.templating import NAV, templates
 
 router = APIRouter()
 
-LATEST = 50  # Chunk 4 adds pages, search and the lead page itself.
+LATEST = 200  # Chunk 4 adds pages, search and the lead page itself.
 
 
 @router.get("/leads")

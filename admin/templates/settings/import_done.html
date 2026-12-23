@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Import finished{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings/import">Import leads</a></p>
+<h1>Import finished</h1>
+<section class="card empty">
+  <h2>{{ file.new_leads }} new leads for {{ property.name }}</h2>
+  <p>{{ file.matched_leads }} rows matched a lead that was already here. {{ file.skipped_rows }} rows were skipped.</p>
+  <a class="button primary" href="/leads?source=manual_import&amp;property_id={{ property.id }}">See the leads</a>
+</section>
+{% endblock %}

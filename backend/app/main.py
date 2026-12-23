@@ -7,7 +7,7 @@ from starlette.exceptions import HTTPException
 
 from app.config import ADMIN_DIR, get_settings
 from app.deps import LoginRequired
-from app.routers import admin_pages, auth, public_api, settings
+from app.routers import admin_pages, auth, imports, public_api, settings
 from app.templating import templates
 
 get_settings()  # Stop at start-up, with a clear message, if a setting is missing.
@@ -64,4 +64,5 @@ app.mount("/static", StaticFiles(directory=ADMIN_DIR / "static"), name="static")
 app.include_router(auth.router)
 app.include_router(public_api.router)
 app.include_router(settings.router)
+app.include_router(imports.router)
 app.include_router(admin_pages.router)  # Last: it has a catch-all for unbuilt sections.

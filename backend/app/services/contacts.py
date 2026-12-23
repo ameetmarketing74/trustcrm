@@ -26,6 +26,24 @@ def clean_phone(text: str | None, market: Market) -> str | None:
     return result if E164.fullmatch(result) else None
 
 
+def first_phone(text: str | None, market: Market) -> str | None:
+    """The first number in a messy cell, such as "+971 50 123 4567 (also 04 123 4567)"."""
+    if not text:
+        return None
+    found = phonenumbers.PhoneNumberMatcher(
+        text, REGIONS.get(market), leniency=phonenumbers.Leniency.POSSIBLE
+    )
+    for match in found:
+        if phone := clean_phone(match.raw_string, market):
+            return phone
+    return None
+
+
+def first_email(text: str | None) -> str | None:
+    found = re.search(r"[^\s@,;:<>()]+@[^\s@,;:<>()]+\.[^\s@,;:<>()]+", text or "")
+    return clean_email(found[0].rstrip(".")) if found else None
+
+
 def clean_email(text: str | None) -> str | None:
     return text.lower() if text and EMAIL.fullmatch(text) else None
 

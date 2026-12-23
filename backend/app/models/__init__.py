@@ -10,6 +10,7 @@ from app.models.enums import (
     PropertyType,
     SourcePlatform,
 )
+from app.models.imports import ImportFile
 from app.models.leads import Activity, Contact, Lead
 from app.models.reference import FxRate, PipelineStage, Property, SiteKey
 from app.models.system import AdminUser, AuditLog
@@ -27,6 +28,7 @@ __all__ = [
     "Event",
     "EventType",
     "FxRate",
+    "ImportFile",
     "Lead",
     "Market",
     "PipelineStage",

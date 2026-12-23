@@ -7,7 +7,7 @@ One private admin panel for Amit's own business. Every lead from every site, Wha
 - **Source platform:** where it came from (fixed list).
 - **Property:** which site, app or offer it is for.
 
-**Status:** chunk 1 (database tables, login, app shell) and the sites part of chunk 2 (lead intake, tracking tag, settings) are built. The Flutter package is still to come. The Neon project `one-crm` exists (Singapore): the `dev` branch has the chunk 1 and 2 tables, `main` is still empty. Nothing is deployed. `flutter-sdk/` is still an empty placeholder.
+**Status:** chunk 1 (database tables, login, app shell) the sites part of chunk 2 (lead intake, tracking tag, settings) and chunk 3 (importing outreach sheets) are built. The Flutter package is still to come. The Neon project `one-crm` exists (Singapore): the `dev` branch has the chunk 1 and 2 tables but not yet chunk 3's `import_files`, `main` is still empty. Nothing is deployed. `flutter-sdk/` is still an empty placeholder.
 
 ## What's in here
 
@@ -66,6 +66,8 @@ You need Python 3.12 or newer and a Postgres database: a Neon `dev` branch, or P
    ```
    uvicorn app.main:app --reload
    ```
+
+**Import an outreach sheet.** Add the offer under Settings > Sites, apps and offers. In Google Sheets, open one tab and choose File > Download > Comma-separated values. Then go to Settings > Import leads and follow the three steps. Nothing is saved until you press Import on the last one, no messages are sent, and importing the same tab again adds only what is new.
 
 **Tests** wipe the database they use, so they only accept a local one whose name ends in `_test`:
 

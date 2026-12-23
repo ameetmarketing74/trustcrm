@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% set outcomes = {"new": "New lead", "matched": "Already here", "skipped": "Skipped"} %}
+{% set ready = result.count("new") + result.count("matched") %}
+{% block title %}Preview and import{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings/import/{{ file.id }}">Match columns</a></p>
+<h1>Preview and import</h1>
+{% include "partials/import_steps.html" %}
+<section class="card form">
+  <h2>{{ result.count("new") }} new leads for {{ property.name }}</h2>
+  <p>{{ result.count("matched") }} rows match a lead that is already here, or an earlier row. {{ result.count("skipped") }} rows will be skipped. Nothing is saved yet, and importing sends no messages.</p>
+  <p>Stages: {% for stage, total in result.stages.items() %}{{ stage }} {{ total }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% if ready %}
+  <form method="post" action="/settings/import/{{ file.id }}/run">
+    <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+    <button class="button primary" type="submit">Import {{ ready }} rows</button>
+  </form>
+  {% endif %}
+</section>
+{% if result.warnings %}
+<section class="card form">
+  <h2>{{ result.warnings | length }} things to check</h2>
+  <ul class="plain">
+    {% for row, warning in result.warnings[:50] %}<li>Row {{ row.number }}{% if row.who %}, {{ row.who }}{% endif %}: {{ warning }}</li>{% endfor %}
+  </ul>
+  {% if result.warnings | length > 50 %}<p>And {{ result.warnings | length - 50 }} more.</p>{% endif %}
+</section>
+{% endif %}
+<h2>First {{ rows | length }} rows</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="First rows">
+  <table>
+    <thead><tr><th scope="col" class="number">Row</th><th scope="col">Name</th><th scope="col">Phone</th><th scope="col">Email</th><th scope="col">Stage</th><th scope="col">Sent on</th><th scope="col">Response</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td class="number">{{ row.number }}</td>
+        <td>{{ row.who }}</td>
+        <td>{{ row.phone or "" }}</td>
+        <td>{{ row.email or "" }}</td>
+        <td>{% if row.stage %}<span class="tag stage">{{ row.stage }}</span>{% endif %}</td>
+        <td>{{ row.sent_on }}</td>
+        <td>{{ row.response | truncate(40) }}</td>
+        <td>{{ outcomes[row.outcome] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

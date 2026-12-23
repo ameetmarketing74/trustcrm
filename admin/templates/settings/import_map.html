@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Match columns{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings/import">Import leads</a></p>
+<h1>Match columns</h1>
+{% include "partials/import_steps.html" %}
+<form class="card form" method="post">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <p>{{ file.filename }} has {{ file.rows | length }} rows. Check that each field uses the right column. Columns you leave out are still saved with the lead.</p>
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  {% for name, label in fields.items() %}
+  <div class="field">
+    <label for="{{ name }}">{{ label }}</label>
+    <select id="{{ name }}" name="{{ name }}">
+      <option value="">Not in this file</option>
+      {% for header in file.headers %}
+      <option value="{{ loop.index0 }}"{% if file.mapping.fields.get(name) == loop.index0 %} selected{% endif %}>{{ header[:60] }}{% if samples[loop.index0] %} (such as: {{ samples[loop.index0][:30] }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+  <div class="field">
+    <label for="channel">Messages were sent by</label>
+    <select id="channel" name="channel">
+      {% for value, label in channels.items() %}<option value="{{ value }}"{% if file.mapping.channel == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="button primary" type="submit">Preview</button>
+</form>
+{% endblock %}

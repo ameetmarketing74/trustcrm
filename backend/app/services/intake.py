@@ -35,6 +35,11 @@ class InvalidPayload(ValueError):
     """The message is safe to show to whoever is wiring up a form."""
 
 
+def lock_intake(session: Session) -> None:
+    """Held until the transaction ends."""
+    session.execute(text("SELECT pg_advisory_xact_lock(:id)"), {"id": _INTAKE_LOCK})
+
+
 def clean_visitor_id(value: Any) -> str | None:
     return value if isinstance(value, str) and VISITOR_ID.fullmatch(value) else None
 
@@ -62,7 +67,7 @@ def save_lead(session: Session, site: Property, payload: dict[str, Any]) -> None
     now = utcnow()
 
     # One enquiry at a time, so a double click can't create the same person twice.
-    session.execute(text("SELECT pg_advisory_xact_lock(:id)"), {"id": _INTAKE_LOCK})
+    lock_intake(session)
     contact = contacts.find_or_create(
         session,
         phone=phone,

@@ -33,7 +33,7 @@ TYPE_LABELS = {
 Text = Annotated[str, Form(max_length=200)]
 
 
-def _get(session: Session, table: type, row_id: int):
+def get_or_404(session: Session, table: type, row_id: int):
     row = session.get(table, row_id) if row_id < 2**63 else None
     if row is None:
         raise HTTPException(404, "There is no page at this address.")
@@ -114,7 +114,7 @@ def new_property(request: Request, _: AdminDep) -> Response:
 
 @router.get("/properties/{row_id}")
 def edit_property(request: Request, session: SessionDep, _: AdminDep, row_id: int) -> Response:
-    row = _get(session, Property, row_id)
+    row = get_or_404(session, Property, row_id)
     return _property_form(request, _summary(row), row)
 
 
@@ -133,7 +133,7 @@ def save_property(
     currency: Text = "",
     active: Text = "",
 ) -> Response:
-    row = None if row_id is None else _get(session, Property, row_id)
+    row = None if row_id is None else get_or_404(session, Property, row_id)
     values = {
         "name": name.strip(),
         "type": type,
@@ -227,7 +227,7 @@ def new_site_key(request: Request, session: SessionDep, _: AdminDep) -> Response
 
 @router.get("/site-keys/{row_id}")
 def edit_site_key(request: Request, session: SessionDep, _: AdminDep, row_id: int) -> Response:
-    return _key_form(request, session, _get(session, SiteKey, row_id))
+    return _key_form(request, session, get_or_404(session, SiteKey, row_id))
 
 
 @router.post("/site-keys/new", dependencies=[CsrfDep])
@@ -267,7 +267,7 @@ def change_origins(
     row_id: int,
     origins: Annotated[str, Form(max_length=2000)] = "",
 ) -> Response:
-    row = _get(session, SiteKey, row_id)
+    row = get_or_404(session, SiteKey, row_id)
     try:
         allowed = site_keys.clean_origins(origins)
     except ValueError as error:
@@ -281,7 +281,7 @@ def change_origins(
 
 @router.post("/site-keys/{row_id}/revoke", dependencies=[CsrfDep])
 def revoke_site_key(session: SessionDep, _: AdminDep, row_id: int) -> Response:
-    row = _get(session, SiteKey, row_id)
+    row = get_or_404(session, SiteKey, row_id)
     if row.active:
         before = _key_summary(row)
         row.active = False

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Import leads{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings">Settings</a></p>
+<h1>Import leads</h1>
+{% if not properties %}
+<section class="card empty">
+  <h2>Add an offer first</h2>
+  <p>Every lead is for a site, app or offer, and there are none yet. For outreach, add the offer you were writing about.</p>
+  <a class="button primary" href="/settings/properties/new">Add a site, app or offer</a>
+</section>
+{% else %}
+{% include "partials/import_steps.html" %}
+<form class="card form" method="post" enctype="multipart/form-data">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  <div class="field">
+    <label for="file">CSV file</label>
+    <input id="file" name="file" type="file" accept=".csv,text/csv" required aria-describedby="file-hint">
+    <p class="hint" id="file-hint">In Google Sheets, open one tab, then File &gt; Download &gt; Comma-separated values. Do each tab separately.</p>
+  </div>
+  <div class="field">
+    <label for="property_id">What these leads are for</label>
+    <select id="property_id" name="property_id">
+      {% for option in properties %}<option value="{{ option.id }}"{% if option.id == property_id %} selected{% endif %}>{{ option.name }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="market">Market</label>
+    <select id="market" name="market" aria-describedby="market-hint">
+      {% for value, label in markets.items() %}<option value="{{ value }}"{% if value == market %} selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <p class="hint" id="market-hint">Phone numbers without a country code are read as numbers from here.</p>
+  </div>
+  <button class="button primary" type="submit">Upload</button>
+</form>
+{% endif %}
+{% if log %}
+<h2>Earlier imports</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Earlier imports">
+  <table>
+    <thead><tr><th scope="col">File</th><th scope="col">For</th><th scope="col">Imported</th><th scope="col" class="number">New leads</th><th scope="col" class="number">Already here</th><th scope="col" class="number">Skipped</th></tr></thead>
+    <tbody>
+      {% for file, property in log %}
+      <tr>
+        <td>{{ file.filename }}</td>
+        <td><span class="tag site">{{ property.name }}</span></td>
+        <td>{{ file.imported_at | local_time }}</td>
+        <td class="number">{{ file.new_leads }}</td>
+        <td class="number">{{ file.matched_leads }}</td>
+        <td class="number">{{ file.skipped_rows }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

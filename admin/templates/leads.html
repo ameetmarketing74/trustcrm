@@ -11,8 +11,8 @@
     <tbody>
       {% for lead, contact, property, stage in leads %}
       <tr>
-        <td>{{ contact.name or "No name given" }}</td>
-        <td>{{ contact.phone or contact.email or "See the message" }}</td>
+        <td>{{ contact.name or contact.company or "No name given" }}</td>
+        <td>{{ contact.phone or contact.email or ("None given" if lead.source_platform == "manual_import" else "See the message") }}</td>
         <td><span class="tag source">{{ lead.source_platform.label }}</span></td>
         <td><span class="tag site">{{ property.name }}</span></td>
         <td>{{ lead.utm_source or "None" }}</td>
