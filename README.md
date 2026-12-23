@@ -7,7 +7,7 @@ One private admin panel for Amit's own business. Every lead from every site, Wha
 - **Source platform:** where it came from (fixed list).
 - **Property:** which site, app or offer it is for.
 
-**Status:** chunk 1 (database tables, login, app shell) is built. The Neon project `one-crm` exists (Singapore, branches `main` and `dev`) with no tables in it yet. Nothing is deployed. `tracking-tag/` and `flutter-sdk/` are still empty placeholders.
+**Status:** chunk 1 (database tables, login, app shell) is built. The Neon project `one-crm` exists (Singapore): the `dev` branch has the chunk 1 tables, `main` is still empty. Nothing is deployed. `tracking-tag/` and `flutter-sdk/` are still empty placeholders.
 
 ## What's in here
 
