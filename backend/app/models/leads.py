@@ -75,7 +75,7 @@ class Lead(TableBase, table=True):
 
     first_touch: dict[str, Any] | None = Field(default=None, sa_type=JSON_OR_NULL)
     last_touch: dict[str, Any] | None = Field(default=None, sa_type=JSON_OR_NULL)
-    # Anonymous id from the tracking tag. Chunk 2 creates `visitors`.
+    # Anonymous id from the tracking tag (see `visitors`).
     visitor_id: str | None = None
     raw_payload: dict[str, Any] | None = Field(default=None, sa_type=JSON_OR_NULL)
 

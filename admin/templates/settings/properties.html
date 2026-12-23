@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Sites, apps and offers{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings">Settings</a></p>
+<div class="page-head">
+  <h1>Sites, apps and offers</h1>
+  <a class="button primary" href="/settings/properties/new">Add a site, app or offer</a>
+</div>
+{% if rows %}
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sites, apps and offers">
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Address or package</th><th scope="col">Market</th><th scope="col">Currency</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td><a href="/settings/properties/{{ row.id }}">{{ row.name }}</a></td>
+        <td>{{ types[row.type] }}</td>
+        <td>{{ row.domain_or_package or "" }}</td>
+        <td>{{ markets[row.market] }}</td>
+        <td>{{ row.currency }}</td>
+        <td>{{ "On" if row.active else "Off" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<section class="card empty">
+  <h2>Nothing added yet</h2>
+  <p>Add your first site. Then create a key for it, and its forms can send leads here.</p>
+</section>
+{% endif %}
+{% endblock %}

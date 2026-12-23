@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% set heading = "Change " ~ row.name if row else "Add a site, app or offer" %}
+{% block title %}{{ heading }}{% endblock %}
+{% macro options(field, choices) %}
+  {% for value, label in choices %}<option value="{{ value }}"{% if values[field] == value %} selected{% endif %}>{{ label }}</option>{% endfor %}
+{% endmacro %}
+{% block content %}
+<p class="back"><a href="/settings/properties">Sites, apps and offers</a></p>
+<h1>{{ heading }}</h1>
+<form class="card form" method="post">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  <div class="field">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ values.name or '' }}" maxlength="200" required>
+  </div>
+  <div class="field">
+    <label for="type">Type</label>
+    <select id="type" name="type">{{ options("type", types.items()) }}</select>
+  </div>
+  <div class="field">
+    <label for="domain_or_package">Web address, or app package name</label>
+    <input id="domain_or_package" name="domain_or_package" value="{{ values.domain_or_package or '' }}" maxlength="200" autocapitalize="none" spellcheck="false" aria-describedby="address-hint">
+    <p class="hint" id="address-hint">Needed for a website, such as example.com. Leave empty for an offer.</p>
+  </div>
+  <div class="field">
+    <label for="market">Market</label>
+    <select id="market" name="market" aria-describedby="market-hint">{{ options("market", markets.items()) }}</select>
+    <p class="hint" id="market-hint">Phone numbers typed without a country code are read as numbers from here.</p>
+  </div>
+  <div class="field">
+    <label for="currency">Currency</label>
+    <select id="currency" name="currency">{% for code in currencies %}<option{% if values.currency == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select>
+  </div>
+  {% if row %}
+  <div class="check">
+    <input id="active" name="active" type="checkbox" value="yes"{% if values.active %} checked{% endif %}>
+    <label for="active">On. When this is off, no new leads are accepted for it.</label>
+  </div>
+  {% endif %}
+  <button class="button primary" type="submit">Save</button>
+</form>
+{% endblock %}

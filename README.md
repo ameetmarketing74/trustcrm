@@ -7,7 +7,7 @@ One private admin panel for Amit's own business. Every lead from every site, Wha
 - **Source platform:** where it came from (fixed list).
 - **Property:** which site, app or offer it is for.
 
-**Status:** chunk 1 (database tables, login, app shell) is built. The Neon project `one-crm` exists (Singapore): the `dev` branch has the chunk 1 tables, `main` is still empty. Nothing is deployed. `tracking-tag/` and `flutter-sdk/` are still empty placeholders.
+**Status:** chunk 1 (database tables, login, app shell) and the sites part of chunk 2 (lead intake, tracking tag, settings) are built. The Flutter package is still to come. The Neon project `one-crm` exists (Singapore): the `dev` branch has the chunk 1 tables, `main` is still empty. Nothing is deployed. `flutter-sdk/` is still an empty placeholder.
 
 ## What's in here
 
@@ -22,7 +22,7 @@ One private admin panel for Amit's own business. Every lead from every site, Wha
 | `.env.example` | Every setting the app will need, with no real values |
 | `backend/` | FastAPI app: login, tables, migrations, tests |
 | `admin/` | Admin page templates and styles, served by the FastAPI app |
-| `tracking-tag/` | The first-party JS tag for all sites (empty) |
+| `tracking-tag/` | The first-party JS tag for all sites, with a guide to connecting a site |
 | `flutter-sdk/` | The Dart package for the Flutter apps (empty) |
 
 ## Run it locally

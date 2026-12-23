@@ -6,6 +6,7 @@ COPY backend/ ./
 # Editable, so the app finds ../admin next to it.
 RUN pip install --no-cache-dir -e .
 COPY admin/ /srv/admin/
+COPY tracking-tag/src/ /srv/tracking-tag/src/
 RUN useradd --system crm
 USER crm
 EXPOSE 8000

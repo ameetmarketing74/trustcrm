@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% set heading = "Key for " ~ site.name if row else "Create a key" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<p class="back"><a href="/settings/site-keys">Site keys</a></p>
+<h1>{{ heading }}</h1>
+{% if row and not row.active %}
+<section class="card empty">
+  <h2>This key is revoked</h2>
+  <p>{{ row.public_key }} no longer accepts leads or visits. Create a new key to connect the site again.</p>
+</section>
+{% elif not row and not sites %}
+<section class="card empty">
+  <h2>Add a website first</h2>
+  <p>A key belongs to a website, and there are none yet.</p>
+  <a class="button primary" href="/settings/properties/new">Add a site, app or offer</a>
+</section>
+{% else %}
+{% if row %}
+<section class="card form">
+  <h2>Add this line to the site</h2>
+  <p>Put it inside the site's &lt;head&gt;, on every page.</p>
+  <pre tabindex="0"><code>&lt;script src="{{ base_url }}/t.js" data-site="{{ row.public_key }}" async&gt;&lt;/script&gt;</code></pre>
+  <p class="hint">To send a form's enquiries too, add data-onecrm to its &lt;form&gt; tag. The guide is in tracking-tag/README.md.</p>
+</section>
+{% endif %}
+<form class="card form" method="post">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+  {% if not row %}
+  <div class="field">
+    <label for="property_id">Website</label>
+    <select id="property_id" name="property_id">
+      {% for option in sites %}<option value="{{ option.id }}"{% if option.id == property_id %} selected{% endif %}>{{ option.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  <div class="field">
+    <label for="origins">Addresses this key works on, one per line</label>
+    <textarea id="origins" name="origins" rows="4" maxlength="2000" autocapitalize="none" spellcheck="false" aria-describedby="origins-hint">{{ origins }}</textarea>
+    <p class="hint" id="origins-hint">{% if row %}For example https://example.com{% else %}Leave empty to use the site's own address, with and without www.{% endif %}</p>
+  </div>
+  <button class="button primary" type="submit">{{ "Save addresses" if row else "Create key" }}</button>
+</form>
+{% if row %}
+<details class="card">
+  <summary>Revoke this key</summary>
+  <form class="form" method="post" action="/settings/site-keys/{{ row.id }}/revoke">
+    <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+    <p>The site stops sending leads and visits straight away. A revoked key can't be turned back on.</p>
+    <button class="button secondary" type="submit">Revoke key</button>
+  </form>
+</details>
+{% endif %}
+{% endif %}
+{% endblock %}

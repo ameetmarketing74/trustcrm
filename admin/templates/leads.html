@@ -3,11 +3,29 @@
 {% block content %}
 <h1>Leads</h1>
 {% include "partials/filters.html" %}
+{% if lead_count %}
+<h2>{{ lead_count }} {{ "lead" if lead_count == 1 else "leads" }}{% if lead_count > leads | length %}, newest {{ leads | length }} shown{% endif %}</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Leads">
+  <table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Phone or email</th><th scope="col">Source</th><th scope="col">Site or app</th><th scope="col">UTM source</th><th scope="col">Stage</th><th scope="col">Received</th></tr></thead>
+    <tbody>
+      {% for lead, contact, property, stage in leads %}
+      <tr>
+        <td>{{ contact.name or "No name given" }}</td>
+        <td>{{ contact.phone or contact.email or "See the message" }}</td>
+        <td><span class="tag source">{{ lead.source_platform.label }}</span></td>
+        <td><span class="tag site">{{ property.name }}</span></td>
+        <td>{{ lead.utm_source or "None" }}</td>
+        <td><span class="tag stage">{{ stage.name }}</span></td>
+        <td>{{ lead.first_seen_at | local_time }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
 <section class="card empty">
-  {% if lead_count %}
-  <h2>{{ lead_count }} {{ "lead" if lead_count == 1 else "leads" }} saved</h2>
-  <p>The list of leads is built in chunk 4.</p>
-  {% elif filters.active %}
+  {% if filters.active %}
   <h2>No leads match these filters</h2>
   <p>Try a different source, site or date range.</p>
   <a class="button primary" href="/leads">Clear filters</a>
@@ -17,4 +35,5 @@
   <a class="button primary" href="/leads">Check again</a>
   {% endif %}
 </section>
+{% endif %}
 {% endblock %}

@@ -68,6 +68,13 @@ class ActivityActor(StrEnum):
     SYSTEM = "system"
 
 
+class EventType(StrEnum):
+    PAGE_VIEW = "page_view"
+    APP_OPEN = "app_open"
+    FORM_SUBMIT = "form_submit"
+    WA_CLICK = "wa_click"
+
+
 def pg_enum(enum_class: type[StrEnum], name: str) -> Enum:
     """A Postgres enum that stores the values above, not the Python names."""
     return Enum(enum_class, name=name, values_callable=lambda e: [m.value for m in e])
@@ -78,3 +85,4 @@ PROPERTY_TYPE = pg_enum(PropertyType, "property_type")
 MARKET = pg_enum(Market, "market")
 ACTIVITY_TYPE = pg_enum(ActivityType, "activity_type")
 ACTIVITY_ACTOR = pg_enum(ActivityActor, "activity_actor")
+EVENT_TYPE = pg_enum(EventType, "event_type")

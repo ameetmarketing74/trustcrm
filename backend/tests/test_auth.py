@@ -17,9 +17,7 @@ def current_code() -> str:
 
 def post_password(client, password=PASSWORD, email=EMAIL):
     token = csrf_from(client.get("/login").text)
-    return client.post(
-        "/login", data={"csrf_token": token, "email": email, "password": password}
-    )
+    return client.post("/login", data={"csrf_token": token, "email": email, "password": password})
 
 
 def post_code(client, code):

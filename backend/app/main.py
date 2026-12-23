@@ -1,13 +1,13 @@
 """The FastAPI app. Run from backend/: uvicorn app.main:app --reload"""
 
 from fastapi import FastAPI, Request, Response
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException
 
 from app.config import ADMIN_DIR, get_settings
 from app.deps import LoginRequired
-from app.routers import admin_pages, auth
+from app.routers import admin_pages, auth, public_api, settings
 from app.templating import templates
 
 get_settings()  # Stop at start-up, with a clear message, if a setting is missing.
@@ -36,7 +36,7 @@ async def security_headers(request: Request, call_next) -> Response:
     if get_settings().secure_cookies:
         response.headers["Strict-Transport-Security"] = "max-age=31536000"
     if not request.url.path.startswith("/static/"):
-        response.headers["Cache-Control"] = "no-store"
+        response.headers.setdefault("Cache-Control", "no-store")
     return response
 
 
@@ -47,6 +47,8 @@ def to_login(request: Request, exc: LoginRequired) -> Response:
 
 @app.exception_handler(HTTPException)
 def error_page(request: Request, exc: HTTPException) -> Response:
+    if request.url.path.startswith("/api/"):
+        return JSONResponse({"error": exc.detail}, exc.status_code, exc.headers)
     return templates.TemplateResponse(
         request, "error.html", {"message": exc.detail}, status_code=exc.status_code
     )
@@ -60,4 +62,6 @@ def healthz() -> dict[str, str]:
 
 app.mount("/static", StaticFiles(directory=ADMIN_DIR / "static"), name="static")
 app.include_router(auth.router)
+app.include_router(public_api.router)
+app.include_router(settings.router)
 app.include_router(admin_pages.router)  # Last: it has a catch-all for unbuilt sections.

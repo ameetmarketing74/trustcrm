@@ -2,10 +2,18 @@
 
 from sqlmodel import SQLModel
 
-from app.models.enums import ActivityActor, ActivityType, Market, PropertyType, SourcePlatform
+from app.models.enums import (
+    ActivityActor,
+    ActivityType,
+    EventType,
+    Market,
+    PropertyType,
+    SourcePlatform,
+)
 from app.models.leads import Activity, Contact, Lead
 from app.models.reference import FxRate, PipelineStage, Property, SiteKey
 from app.models.system import AdminUser, AuditLog
+from app.models.tracking import Event, Visitor
 
 metadata = SQLModel.metadata
 
@@ -16,6 +24,8 @@ __all__ = [
     "AdminUser",
     "AuditLog",
     "Contact",
+    "Event",
+    "EventType",
     "FxRate",
     "Lead",
     "Market",
@@ -24,5 +34,6 @@ __all__ = [
     "PropertyType",
     "SiteKey",
     "SourcePlatform",
+    "Visitor",
     "metadata",
 ]

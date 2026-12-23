@@ -6,12 +6,13 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from cryptography.fernet import Fernet
-from pydantic import field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL, make_url
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ADMIN_DIR = REPO_ROOT / "admin"
+TAG_FILE = REPO_ROOT / "tracking-tag" / "src" / "t.js"
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 
@@ -26,6 +27,9 @@ class Settings(BaseSettings):
     encryption_key: str
     app_base_url: str = "http://localhost:8000"
     timezone: str = "Asia/Kolkata"
+    # How many proxies the host puts in front of the app. Needed to see each
+    # visitor's own address for rate limits. TODO(open-question #3): set for the host.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
 
     @field_validator("session_secret")
     @classmethod

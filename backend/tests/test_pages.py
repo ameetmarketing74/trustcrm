@@ -88,7 +88,7 @@ def test_source_and_site_filters(session, site):
 
 def test_inbox_with_leads_does_not_claim_to_be_empty(client, admin, site):
     log_in(client)
-    assert "3 leads saved" in client.get("/leads").text
+    assert "3 leads</h2>" in client.get("/leads").text
     filtered = client.get("/leads", params={"source": "email", "property_id": site.id}).text
     assert "No leads match these filters" in filtered
     assert '<option value="email" selected>' in filtered

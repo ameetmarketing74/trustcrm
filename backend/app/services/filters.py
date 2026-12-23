@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from sqlmodel import Session, func, select
 
-from app.models import Lead, Property, SourcePlatform
+from app.models import Contact, Lead, PipelineStage, Property, SourcePlatform
 
 DATE_RANGES = {
     "": "Any time",
@@ -50,15 +50,33 @@ class Filters:
         }.get(self.dates)
 
 
-def count_leads(session: Session, filters: Filters, now: datetime, tz: ZoneInfo) -> int:
-    query = select(func.count()).select_from(Lead)
+def _matching(query, filters: Filters, now: datetime, tz: ZoneInfo):
     if filters.source:
         query = query.where(Lead.source_platform == filters.source)
     if filters.property_id is not None:
         query = query.where(Lead.property_id == filters.property_id)
     if since := filters.since(now, tz):
         query = query.where(Lead.first_seen_at >= since)
-    return session.exec(query).one()
+    return query
+
+
+def count_leads(session: Session, filters: Filters, now: datetime, tz: ZoneInfo) -> int:
+    query = select(func.count()).select_from(Lead)
+    return session.exec(_matching(query, filters, now, tz)).one()
+
+
+def latest_leads(
+    session: Session, filters: Filters, now: datetime, tz: ZoneInfo, limit: int
+) -> list[tuple[Lead, Contact, Property, PipelineStage]]:
+    query = (
+        select(Lead, Contact, Property, PipelineStage)
+        .join(Contact, Contact.id == Lead.contact_id)
+        .join(Property, Property.id == Lead.property_id)
+        .join(PipelineStage, PipelineStage.id == Lead.stage_id)
+        .order_by(Lead.first_seen_at.desc(), Lead.id.desc())
+        .limit(limit)
+    )
+    return list(session.exec(_matching(query, filters, now, tz)).all())
 
 
 def active_properties(session: Session) -> list[Property]:

@@ -7,10 +7,18 @@ from app.db import SessionDep
 from app.deps import AdminDep
 from app.models import SourcePlatform
 from app.models.base import utcnow
-from app.services.filters import DATE_RANGES, Filters, active_properties, count_leads
+from app.services.filters import (
+    DATE_RANGES,
+    Filters,
+    active_properties,
+    count_leads,
+    latest_leads,
+)
 from app.templating import NAV, templates
 
 router = APIRouter()
+
+LATEST = 50  # Chunk 4 adds pages, search and the lead page itself.
 
 
 @router.get("/leads")
@@ -23,6 +31,7 @@ def leads_inbox(
     dates: str = "",
 ) -> Response:
     filters = Filters.parse(source, property_id, dates)
+    now, tz = utcnow(), get_settings().tz
     return templates.TemplateResponse(
         request,
         "leads.html",
@@ -31,7 +40,8 @@ def leads_inbox(
             "sources": list(SourcePlatform),
             "properties": active_properties(session),
             "date_ranges": DATE_RANGES,
-            "lead_count": count_leads(session, filters, utcnow(), get_settings().tz),
+            "lead_count": count_leads(session, filters, now, tz),
+            "leads": latest_leads(session, filters, now, tz, LATEST),
         },
     )
 
