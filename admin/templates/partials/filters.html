@@ -1,0 +1,30 @@
+{# The same three filters on every page. Needs: filters, sources, properties, date_ranges. #}
+<form class="filters" method="get" action="{{ request.url.path }}" aria-label="Filters">
+  <div class="field">
+    <label for="filter-source">Source</label>
+    <select id="filter-source" name="source">
+      <option value="">All sources</option>
+      {% for source in sources %}
+      <option value="{{ source.value }}"{% if filters.source == source %} selected{% endif %}>{{ source.label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="filter-property">Site or app</label>
+    <select id="filter-property" name="property_id">
+      <option value="">All sites and apps</option>
+      {% for property in properties %}
+      <option value="{{ property.id }}"{% if filters.property_id == property.id %} selected{% endif %}>{{ property.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="field">
+    <label for="filter-dates">Dates</label>
+    <select id="filter-dates" name="dates">
+      {% for value, label in date_ranges.items() %}
+      <option value="{{ value }}"{% if filters.dates == value %} selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="button secondary" type="submit">Apply filters</button>
+</form>

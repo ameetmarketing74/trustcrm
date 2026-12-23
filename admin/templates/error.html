@@ -1,0 +1,11 @@
+{% extends "document.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block body_class %}signed-out{% endblock %}
+{% block body %}
+<main class="card login">
+  <p class="login-brand">One CRM</p>
+  <h1>That didn't work</h1>
+  <p>{{ message }}</p>
+  <a class="button primary" href="/leads">Go to leads</a>
+</main>
+{% endblock %}

@@ -1,0 +1,137 @@
+/* Layout and components. Every colour comes from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--size-body)/1.5 var(--font);
+}
+
+h1, h2 { margin: 0; color: var(--navy); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: var(--size-title); font-weight: 700; }
+h2 { font-size: var(--size-heading); font-weight: 600; }
+p { margin: 0; }
+a { color: var(--navy); }
+.icon { flex: none; }
+:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }
+
+/* Shell */
+.shell { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100vh; }
+.shell main { display: grid; gap: var(--s-3); align-content: start; padding: var(--s-5); }
+
+.side {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  height: 100vh;
+  padding: var(--s-3) 0;
+  overflow-y: auto;
+  background: var(--navy);
+}
+.brand {
+  padding: 0 var(--s-3);
+  color: var(--surface);
+  font-size: var(--size-heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+.side ul { margin: 0; padding: 0; list-style: none; }
+.side form { margin-top: auto; }
+.side nav a, .nav-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 var(--s-3) 0 21px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--surface);
+  font: 500 var(--size-body)/1.25 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.side nav a:hover, .nav-button:hover, .side nav a[aria-current] {
+  background: color-mix(in srgb, var(--navy) 88%, var(--surface));
+}
+.side nav a[aria-current] { border-left-color: var(--terracotta); font-weight: 600; }
+.side :focus-visible { outline-offset: -2px; }
+
+.skip-link { position: absolute; left: -999px; z-index: 1; padding: var(--s-1) var(--s-2); background: var(--surface); }
+.skip-link:focus { left: var(--s-2); top: var(--s-2); }
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--control-height);
+  padding: 0 var(--s-2);
+  border: 1.5px solid var(--navy);
+  border-radius: var(--radius-control);
+  font: 600 var(--size-body)/1 var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+.button.primary { background: var(--navy); color: var(--surface); }
+.button.primary:hover { background: var(--ink); }
+.button.secondary { background: transparent; color: var(--navy); }
+.button.secondary:hover { background: var(--navy-tint); }
+
+/* Forms */
+.field { display: grid; gap: 4px; }
+.field label { color: var(--muted); font-size: var(--size-label); font-weight: 500; }
+.field input, .field select {
+  width: 100%;
+  height: var(--control-height);
+  padding: 0 12px;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-2); }
+.filters .field { flex: 0 1 208px; }
+
+/* Cards */
+.card {
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.empty { display: grid; justify-items: start; gap: var(--s-1); padding: var(--s-5); }
+.empty p { max-width: 60ch; color: var(--muted); }
+.empty .button { margin-top: var(--s-2); }
+
+/* Login and error pages */
+.signed-out { display: grid; place-items: center; min-height: 100vh; padding: var(--s-2); }
+.login { display: grid; gap: var(--s-2); width: 100%; max-width: 400px; padding: var(--s-4); }
+.login form { display: grid; gap: var(--s-2); }
+.login-brand { color: var(--muted); font-size: var(--size-label); font-weight: 600; }
+.hint { color: var(--muted); }
+.error { padding-left: 12px; border-left: 3px solid var(--terracotta); color: var(--terracotta-text); }
+
+/* 44 px targets on touch screens; 16 px inputs stop iPhones zooming in. */
+@media (pointer: coarse) {
+  :root { --control-height: 44px; }
+  .field input, .field select { font-size: 16px; }
+}
+
+@media (max-width: 800px) {
+  .shell { display: block; }
+  .shell main { padding: var(--s-3) var(--s-2); }
+  .side { position: static; height: auto; gap: var(--s-1); padding: var(--s-2) 0 var(--s-1); }
+  .brand { padding: 0 var(--s-2); }
+  .side ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .side nav a, .nav-button { padding: 0 var(--s-1) 0 13px; gap: var(--s-1); font-size: var(--size-label); }
+  .filters .field { flex: 1 1 100%; }
+  .empty { padding: var(--s-3); }
+}

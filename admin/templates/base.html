@@ -1,0 +1,23 @@
+{% extends "document.html" %}
+{% from "partials/icon.html" import icon %}
+{% block body_class %}shell{% endblock %}
+{% block body %}
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="side">
+  <a class="brand" href="/leads">One CRM</a>
+  <nav aria-label="Main">
+    <ul>
+      {% for label, path, icon_name, _chunk in nav %}
+      <li><a href="{{ path }}"{% if request.url.path == path %} aria-current="page"{% endif %}>{{ icon(icon_name) }}<span>{{ label }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <form method="post" action="/logout">
+    <input type="hidden" name="csrf_token" value="{{ request.state.csrf_token }}">
+    <button class="nav-button" type="submit">{{ icon("logout") }}<span>Log out</span></button>
+  </form>
+</header>
+<main id="main">
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}

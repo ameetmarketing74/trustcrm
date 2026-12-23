@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Leads{% endblock %}
+{% block content %}
+<h1>Leads</h1>
+{% include "partials/filters.html" %}
+<section class="card empty">
+  {% if lead_count %}
+  <h2>{{ lead_count }} {{ "lead" if lead_count == 1 else "leads" }} saved</h2>
+  <p>The list of leads is built in chunk 4.</p>
+  {% elif filters.active %}
+  <h2>No leads match these filters</h2>
+  <p>Try a different source, site or date range.</p>
+  <a class="button primary" href="/leads">Clear filters</a>
+  {% else %}
+  <h2>No leads yet</h2>
+  <p>Leads from your sites, WhatsApp and ads will show here once they are connected.</p>
+  <a class="button primary" href="/leads">Check again</a>
+  {% endif %}
+</section>
+{% endblock %}
